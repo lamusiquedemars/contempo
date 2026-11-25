@@ -25,6 +25,8 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Maracuja\SiteCore\Gallery\Filament\Resources\Galleries\GalleryResource;
+use Maracuja\SiteCore\Media\Filament\Resources\MediaAssets\MediaAssetResource;
 use Maracuja\SiteCore\ProfessionalWorkspace\Filament\ProfessionalWorkspacePlugin;
 
 class AdminPanelProvider extends PanelProvider
@@ -40,6 +42,10 @@ class AdminPanelProvider extends PanelProvider
             ->brandName(fn (): string => Schema::hasTable('site_settings')
                 ? SiteSetting::query()->value('site_name') ?: config('maracuja.product_name', 'Maracuja CMS')
                 : config('maracuja.product_name', 'Maracuja CMS'))
+            ->brandLogo(fn (): ?string => Schema::hasTable('site_settings')
+                ? SiteSetting::query()->first()?->logoUrl()
+                : null)
+            ->brandLogoHeight('2.5rem')
             ->colors([
                 'primary' => Color::Amber,
             ])
@@ -52,11 +58,6 @@ class AdminPanelProvider extends PanelProvider
                 Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
-            ->plugin(
-                (new ProfessionalWorkspacePlugin)
-                    ->entryRoute('cremona-portal')
-                    ->defaultLabel('Pilotage de l’activité'),
-            )
             ->widgets([
                 AccountWidget::class,
                 AdminWelcome::class,
@@ -77,6 +78,14 @@ class AdminPanelProvider extends PanelProvider
                 Authenticate::class,
             ]);
 
+        if (class_exists(ProfessionalWorkspacePlugin::class)) {
+            $panel->plugin(
+                (new ProfessionalWorkspacePlugin)
+                    ->entryRoute('cremona-portal')
+                    ->defaultLabel('Pilotage de l’activité'),
+            );
+        }
+
         if (Modules::enabled('inquiries') && is_dir(app_path('Modules/Inquiries/Filament/Resources'))) {
             $panel->discoverResources(
                 in: app_path('Modules/Inquiries/Filament/Resources'),
@@ -91,12 +100,10 @@ class AdminPanelProvider extends PanelProvider
             );
         }
 
-        if (is_dir(app_path('Modules/Media/Filament/Resources'))) {
-            $panel->discoverResources(
-                in: app_path('Modules/Media/Filament/Resources'),
-                for: 'App\\Modules\\Media\\Filament\\Resources',
-            );
-        }
+        $panel->resources([
+            MediaAssetResource::class,
+            GalleryResource::class,
+        ]);
 
         return $panel;
     }
