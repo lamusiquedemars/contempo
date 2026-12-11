@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Modules\Media\Models\MediaAsset;
 use App\Modules\Media\Policies\MediaAssetPolicy;
 use App\Modules\SiteSettings\Models\SiteSetting;
 use App\Support\ContentPermissions;
@@ -14,7 +15,6 @@ use Illuminate\Support\ServiceProvider;
 use Maracuja\SiteCore\Foundation\Contracts\FoundationAccessGate;
 use Maracuja\SiteCore\Foundation\Contracts\ModuleAvailability;
 use Maracuja\SiteCore\Media\Contracts\MediaAccessGate;
-use Maracuja\SiteCore\Media\Models\MediaAsset;
 use Maracuja\SiteCore\Brevo\Models\AudienceBrevoSetting;
 use RuntimeException;
 

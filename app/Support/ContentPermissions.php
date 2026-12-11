@@ -7,6 +7,9 @@ use App\Modules\Articles\Models\Article;
 use App\Modules\ContentSlots\Models\ContentSlot;
 use App\Modules\Events\Models\Event;
 use App\Modules\Inquiries\Models\Inquiry;
+use App\Modules\Gallery\Models\Gallery as SiteGallery;
+use App\Modules\Gallery\Models\GalleryImage as SiteGalleryImage;
+use App\Modules\Media\Models\MediaAsset as SiteMediaAsset;
 use App\Modules\News\Models\NewsPost;
 use App\Modules\Notices\Models\SiteNotice;
 use App\Modules\Pages\Models\Page;
@@ -54,8 +57,10 @@ final class ContentPermissions
     {
         $permission = match ($model) {
             Page::class => 'pages', SiteNotice::class => 'notices', ContentSlot::class => 'content_slots',
-            NewsPost::class => 'news', Article::class => 'articles', MediaAsset::class => 'media',
-            Gallery::class => 'gallery', Event::class => 'events', Venue::class => 'venues',
+            NewsPost::class => 'news', Article::class => 'articles',
+            MediaAsset::class, SiteMediaAsset::class => 'media',
+            Gallery::class, SiteGallery::class, SiteGalleryImage::class => 'gallery',
+            Event::class => 'events', Venue::class => 'venues',
             Inquiry::class => 'inquiries', AudienceContact::class, AudienceSegment::class, SegmentMessage::class => 'audience',
             default => null,
         };
