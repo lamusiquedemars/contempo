@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\User;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 
 final class CremonaPortalAuthenticator
@@ -20,13 +21,19 @@ final class CremonaPortalAuthenticator
             return null;
         }
 
-        $response = Http::acceptJson()->timeout(10)->post(config('cremona-portal.issuer').'/api/v1/site-portal/authenticate', [
-            'client_id' => $clientId,
-            'subject' => $subject,
-            'email' => $email,
-            'timestamp' => $timestamp,
-            'signature' => hash_hmac('sha256', $clientId.'|'.$subject.'|'.$email.'|'.$timestamp, $secret),
-        ]);
+        try {
+            $response = Http::acceptJson()->timeout(10)->post(config('cremona-portal.issuer').'/api/v1/site-portal/authenticate', [
+                'client_id' => $clientId,
+                'subject' => $subject,
+                'email' => $email,
+                'timestamp' => $timestamp,
+                'signature' => hash_hmac('sha256', $clientId.'|'.$subject.'|'.$email.'|'.$timestamp, $secret),
+            ]);
+        } catch (ConnectionException) {
+            // An unavailable identity service must never turn an ordinary login
+            // attempt into a 500. The caller presents its normal access error.
+            return null;
+        }
 
         $identity = $response->successful() ? $response->json() : null;
 

@@ -35,7 +35,7 @@ final class CremonaSsoLogin extends Login
 
         $identity = app(CremonaPortalAuthenticator::class)->authenticate($user);
         if ($identity === null) {
-            throw ValidationException::withMessages(['data.email' => 'Adresse e-mail ou mot de passe incorrect.']);
+            throw ValidationException::withMessages(['data.email' => 'Votre accès Cremona ne peut pas être vérifié. Vérifiez votre rattachement à l’organisation Contempo ou contactez Maracuja Digital.']);
         }
 
         Auth::login($user, (bool) ($data['remember'] ?? false));
