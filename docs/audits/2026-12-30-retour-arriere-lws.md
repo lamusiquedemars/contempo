@@ -96,6 +96,28 @@ fiche au cours de l'audit.
   récupération et les gestes qui exigeraient une écriture en production. Une
   simulation locale ne vaut pas une restauration LWS testée.
 
+### Essai local sur fichiers factices — effectué le 30 décembre 2026
+
+Une simulation PHP 8.5.6 utilisant `PharData` a créé puis supprimé un dossier
+temporaire aléatoire sur le Mac. Aucun dépôt, accès LWS, média réel ou base de
+données n'a été utilisé. Les neuf assertions ont réussi :
+
+1. l'archive correcte était identifiable par SHA-256 ; une copie tronquée et
+   une copie altérée avaient des empreintes différentes et ont été refusées
+   avant extraction ;
+2. l'extraction superposée a installé le nouveau code et préservé les fichiers
+   factices `.env` et `storage`, mais a aussi laissé un ancien fichier de code ;
+3. une copie interrompue a laissé deux fichiers de versions différentes ;
+4. réextraire l'ancien code par superposition a restauré son fichier principal
+   mais laissé un fichier propre à la nouvelle version ;
+5. des répertoires de release séparés et un pointeur local ont permis de
+   revenir à l'ancien ensemble **dans cette simulation sur Mac uniquement**.
+
+Ces résultats démontrent les propriétés du mécanisme testé, pas celles du
+serveur LWS. La prise en charge des répertoires séparés, du pointeur et d'une
+bascule réversible sur l'offre réelle reste **non vérifiée**. La restauration
+des sauvegardes Web/MySQL reste également non testée.
+
 **Conclusion :** la version actuelle est identifiée et fonctionnelle, mais le
 retour arrière applicatif antérieur n'est pas encore prouvé. Le panel LWS
 constitue un recours potentiel dont la portée et la perte possible doivent
