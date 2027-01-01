@@ -39,10 +39,18 @@ dossier ou lien `current` à côté ne changera donc pas le code exécuté sans
 adapter le lanceur ou la racine Web. Modifier `/home/htdocs` n'a pas été testé
 et ne doit pas être supposé modifier la racine réellement servie par LWS.
 
-La commande `df` n'existe pas dans ce Terminal. La commande `du` a reçu du
-texte collé à sa fin et n'a fourni aucune mesure exploitable. L'espace libre,
-la taille du code et les permissions de `/htdocs` restent donc inconnus ; le
-relevé ne prouve ni n'exclut la possibilité de deux répertoires de release.
+La commande `df` n'existe pas dans ce Terminal. Un second relevé indique que
+`/htdocs` appartient au compte `conte2688520`, avec les droits `drwxr-xr-x`.
+`du -sk` mesure 260 137 Kio pour `vendor` (environ 254 Mio) et 809 Kio pour
+`public/build` (environ 0,8 Mio). Ces deux répertoires ne représentent pas
+l'ensemble de l'application. L'espace libre et le quota de l'hébergement
+restent inconnus ; le relevé ne prouve ni n'exclut la possibilité de conserver
+deux versions du code ou de basculer entre elles.
+
+Ces observations concernent exclusivement Contempo. Les sites hébergés sur
+cPanel doivent être examinés selon leurs installations et leurs procédures
+propres ; les conclusions de ce relevé ne leur sont pas automatiquement
+applicables.
 
 ## Ce que chaque scénario permet — ou ne permet pas
 
