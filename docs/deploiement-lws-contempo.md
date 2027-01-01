@@ -5,6 +5,10 @@ l'application dans la racine LWS. Avant une livraison, vérifier la cible et la
 sauvegarde disponible, puis exécuter les contrôles de build et de santé décrits
 ci-dessous.
 
+Contempo est l'exception sans SSH : l'agent transfère les fichiers par FTP et
+Ivo exécute lui-même les commandes dans le terminal du panel LWS. Les autres
+sites utilisent SSH ; voir la référence commune `maracuja-control/AGENTS.md`.
+
 Objectif : déployer Maracuja CMS sur le site public Contempo Luthiers.
 
 ## Cible de production
@@ -58,11 +62,15 @@ Ne pas uploader:
 
 ## Apres upload
 
-Sur le serveur, executer ou verifier:
+Ivo exécute dans le terminal LWS les seules commandes nécessaires à la version
+préparée. Une migration doit être identifiée et examinée individuellement ;
+ne pas lancer une migration globale par défaut. La livraison du 30 décembre
+2026 utilisait un `vendor` déjà préparé et une migration ciblée, documentés
+dans [`livraisons/2026-12-30-contempo.md`](livraisons/2026-12-30-contempo.md).
+
+Si nécessaires pour la version publiée, les commandes de cache sont :
 
 ```bash
-composer install --no-dev --optimize-autoloader
-php artisan migrate --force
 php artisan optimize:clear
 php artisan config:cache
 php artisan route:cache
