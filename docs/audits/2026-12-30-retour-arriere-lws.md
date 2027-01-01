@@ -7,8 +7,9 @@ décrit la version actuellement vérifiée et les limites de ses preuves.
 
 ## État réellement établi
 
-- L'application Laravel est servie depuis `~/htdocs` sur LWS. La livraison du
-  30 décembre a extrait une archive par-dessus cette racine, en préservant
+- L'application Laravel est servie depuis la racine `~/htdocs` sur LWS ; le
+  chemin physique observé ensuite est `/htdocs`. La livraison du 30 décembre
+  a extrait une archive par-dessus cette racine, en préservant
   `.env`, `storage` et `public/storage`. La liste locale des 18 567 entrées de
   l'archive ne contient aucun de ces trois chemins ni `bootstrap/cache`.
 - L'archive actuelle est encore identifiée par son SHA-256 et une copie a été
@@ -26,6 +27,22 @@ décrit la version actuellement vérifiée et les limites de ses preuves.
 - Aucun artefact complet et immuable de la version applicative précédente
   n'a été identifié dans les preuves recueillies. La dernière version connue
   dans Git ne doit pas être présentée comme la version qui était en production.
+
+### Relevé complémentaire du propriétaire — 1er janvier 2027
+
+Dans le Terminal LWS, `cd ~/htdocs` puis `pwd -P` ont affiché `/htdocs`.
+`/home/htdocs` est un lien symbolique `../htdocs`, actuellement détenu par
+`root`. Les fichiers `index.php`, `public/` et `storage/` ont été vus sous ce
+chemin. Le `index.php` actif du projet charge `vendor/autoload.php` et
+`bootstrap/app.php` relativement à son propre répertoire ; créer un simple
+dossier ou lien `current` à côté ne changera donc pas le code exécuté sans
+adapter le lanceur ou la racine Web. Modifier `/home/htdocs` n'a pas été testé
+et ne doit pas être supposé modifier la racine réellement servie par LWS.
+
+La commande `df` n'existe pas dans ce Terminal. La commande `du` a reçu du
+texte collé à sa fin et n'a fourni aucune mesure exploitable. L'espace libre,
+la taille du code et les permissions de `/htdocs` restent donc inconnus ; le
+relevé ne prouve ni n'exclut la possibilité de deux répertoires de release.
 
 ## Ce que chaque scénario permet — ou ne permet pas
 
